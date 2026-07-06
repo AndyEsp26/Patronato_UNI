@@ -7,10 +7,11 @@ from datetime import datetime, timedelta
 def obtener_conexion():
     try:
         conexion = mysql.connector.connect(
-            host="localhost",
-            user="root",
-            password="@thenexthokage93xd",
-            database="patronato_uni"
+            host="mysql-39cac5ae-proyectouni.e.aivencloud.com",
+            port=19961,
+            user="avnadmin",
+            password="AVNS_HYexjZ5LFcjtpPi3uz5",
+            database="defaultdb"
         )
         return conexion
     except Error as e:
@@ -19,15 +20,16 @@ def obtener_conexion():
 
 def preparar_base_de_datos():
     try:
+        # 1. Conectamos directamente a la base de datos de Aiven
         conexion = mysql.connector.connect(
-            host="localhost",
-            user="root",
-            password="@thenexthokage93xd" 
+            host="mysql-39cac5ae-proyectouni.e.aivencloud.com",
+            port=19961,
+            user="avnadmin",
+            password="AVNS_HYexjZ5LFcjtpPi3uz5",
+            database="defaultdb"
         )
         cursor = conexion.cursor()
-        cursor.execute("CREATE DATABASE IF NOT EXISTS patronato_uni;")
-        cursor.execute("USE patronato_uni;")
-        
+
         # ========================================================
         # 1. TABLAS ORIGINALES (MANTENIMIENTO) - INTACTAS
         # ========================================================
