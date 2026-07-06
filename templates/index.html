@@ -1,0 +1,36 @@
+!DOCTYPE html
+html lang=es
+head
+    meta charset=UTF-8
+    titleSistema Patronato UNItitle
+    script src=httpscdn.tailwindcss.comscript
+head
+body class=bg-gray-900 text-white min-h-screen p-10 flex items-center justify-center
+
+    div class=bg-gray-800 p-8 rounded-xl shadow-2xl w-full max-w-lg border border-gray-700
+        h1 class=text-3xl font-bold mb-2Patronato UNIh1
+        p class=text-gray-400 mb-6Módulo de Carga Masiva (Excel)p
+
+        form action=apiimportar-excel method=post enctype=multipartform-data class=space-y-4
+            
+            div
+                label class=block text-sm font-medium text-gray-300 mb-1Módulo de destinolabel
+                select name=modulo class=w-full bg-gray-700 border border-gray-600 rounded-lg px-4 py-2 text-white focusoutline-none focusborder-red-500
+                    option value=becadosBecadosoption
+                    option value=empresasEmpresas Aportantesoption
+                select
+            div
+
+            div
+                label class=block text-sm font-medium text-gray-300 mb-1Archivo Excel (.xlsx)label
+                input type=file name=archivo required class=w-full text-gray-400 filemr-4 filepy-2 filepx-4 filerounded-lg fileborder-0 filetext-sm filefont-semibold filebg-gray-700 filetext-white hoverfilebg-gray-600
+            div
+
+            button type=submit class=w-full bg-red-600 hoverbg-red-700 text-white font-bold py-3 px-4 rounded-lg transition duration-200 mt-4
+                Subir Archivo al Sistema
+            button
+        form
+    div
+
+body
+html
