@@ -1,36 +1,146 @@
-!DOCTYPE html
-html lang=es
-head
-    meta charset=UTF-8
-    titleSistema Patronato UNItitle
-    script src=httpscdn.tailwindcss.comscript
-head
-body class=bg-gray-900 text-white min-h-screen p-10 flex items-center justify-center
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Lista de Alumnos - Patronato UNI</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-900 text-white min-h-screen p-10">
 
-    div class=bg-gray-800 p-8 rounded-xl shadow-2xl w-full max-w-lg border border-gray-700
-        h1 class=text-3xl font-bold mb-2Patronato UNIh1
-        p class=text-gray-400 mb-6Módulo de Carga Masiva (Excel)p
+    <!-- TU TABLA DE ALUMNOS -->
+    <div class="bg-gray-800 p-8 rounded-xl shadow-2xl w-full border border-gray-700">
+        <div class="flex justify-between mb-4">
+            <h1 class="text-3xl font-bold uppercase">Alumnos</h1>
+            <!-- Tus botones de arriba -->
+            <div>
+                <button class="bg-gray-600 px-4 py-2 rounded text-white">Importar Excel</button>
+                <button class="bg-red-700 px-4 py-2 rounded text-white">+ Nuevo Registro</button>
+            </div>
+        </div>
+        
+        <table class="w-full text-left border-collapse text-sm">
+            <thead>
+                <tr class="bg-yellow-600 text-black">
+                    <th class="p-3 border-b border-gray-700">ID</th>
+                    <th class="p-3 border-b border-gray-700">DNI</th>
+                    <th class="p-3 border-b border-gray-700">NOMBRES Y APELLIDOS</th>
+                    <th class="p-3 border-b border-gray-700">CELULAR</th>
+                    <th class="p-3 border-b border-gray-700 text-center">GESTIÓN</th>
+                </tr>
+            </thead>
+            <tbody id="cuerpo-tabla">
+                <!-- BUCLE JINJA -->
+                {% for alumno in lista_alumnos %}
+                <tr class="border-b border-gray-700 hover:bg-gray-700 fila-alumno">
+                    <td class="p-3 text-gray-400">#{{ alumno.id }}</td>
+                    
+                    <!-- EL DNI VUELVE A SER TEXTO NORMAL -->
+                    <td class="p-3 font-bold">{{ alumno.dni }}</td>
+                    
+                    <td class="p-3">{{ alumno.nombres }}</td>
+                    <td class="p-3">{{ alumno.celular }}</td>
+                    
+                    <!-- AQUÍ AGREGAMOS LA LUPITA EN LA COLUMNA GESTIÓN -->
+                    <td class="p-3 text-center flex gap-2 justify-center">
+                        <button onclick="abrirModalDNI('{{ alumno.dni }}')" class="bg-gray-600 hover:bg-gray-500 px-3 py-1 rounded text-white" title="Vista Previa">🔍</button>
+                        <button class="bg-blue-600 hover:bg-blue-700 px-3 py-1 rounded text-white">Editar</button>
+                        <button class="bg-red-600 hover:bg-red-700 px-3 py-1 rounded text-white">Eliminar</button>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        
+        <!-- CONTENEDOR DE LA PAGINACIÓN -->
+        <div id="controles-paginacion" class="flex justify-center items-center mt-6 gap-2 pb-2">
+            <!-- Los botones se generarán con JS -->
+        </div>
+    </div>
 
-        form action=apiimportar-excel method=post enctype=multipartform-data class=space-y-4
+    <!-- EL CUADRITO DEL POP-UP (VISTA PREVIA) -->
+    <div id="modalDetalle" style="display: none; position: fixed; top: 25%; left: 35%; width: 30%; background: #1f2937; padding: 25px; border: 1px solid #374151; color: white; z-index: 9999; border-radius: 12px; box-shadow: 0px 10px 30px rgba(0,0,0,0.5);">
+        <h3 style="color: #ef4444; margin-top: 0; font-size: 1.25rem; font-weight: bold; text-align: center;">Detalles del Contacto</h3>
+        <hr style="border-color: #374151; margin-bottom: 20px; margin-top: 10px;">
+        
+        <div class="space-y-3">
+            <p><strong>Nombres:</strong> <span id="mod-nombre" class="text-gray-300">Cargando...</span></p>
+            <p><strong>DNI:</strong> <span id="mod-dni" class="text-gray-300">Cargando...</span></p>
+            <p><strong>Correo:</strong> <span id="mod-correo" class="text-gray-300">Cargando...</span></p>
+            <p><strong>Teléfono:</strong> <span id="mod-telefono" class="text-gray-300">Cargando...</span></p>
+        </div>
+        
+        <button onclick="document.getElementById('modalDetalle').style.display='none'" style="background: #dc2626; color: white; padding: 10px 15px; border: none; cursor: pointer; margin-top: 25px; width: 100%; border-radius: 8px; font-weight: bold; transition: 0.2s;" onmouseover="this.style.background='#b91c1c'" onmouseout="this.style.background='#dc2626'">
+            Cerrar Detalles
+        </button>
+    </div>
+
+    <!-- SCRIPTS MÁGICOS (POP-UP Y PAGINACIÓN) -->
+    <script>
+        // 1. LÓGICA DE LA VISTA PREVIA (POP-UP)
+        function abrirModalDNI(dni_numero) {
+            document.getElementById('modalDetalle').style.display = 'block';
             
-            div
-                label class=block text-sm font-medium text-gray-300 mb-1Módulo de destinolabel
-                select name=modulo class=w-full bg-gray-700 border border-gray-600 rounded-lg px-4 py-2 text-white focusoutline-none focusborder-red-500
-                    option value=becadosBecadosoption
-                    option value=empresasEmpresas Aportantesoption
-                select
-            div
+            document.getElementById('mod-nombre').innerText = 'Cargando...';
+            document.getElementById('mod-dni').innerText = 'Cargando...';
+            document.getElementById('mod-correo').innerText = 'Cargando...';
+            document.getElementById('mod-telefono').innerText = 'Cargando...';
 
-            div
-                label class=block text-sm font-medium text-gray-300 mb-1Archivo Excel (.xlsx)label
-                input type=file name=archivo required class=w-full text-gray-400 filemr-4 filepy-2 filepx-4 filerounded-lg fileborder-0 filetext-sm filefont-semibold filebg-gray-700 filetext-white hoverfilebg-gray-600
-            div
+            fetch('/api/ver-dni/' + dni_numero)
+                .then(respuesta => respuesta.json())
+                .then(datos => {
+                    document.getElementById('mod-nombre').innerText = datos.nombres;
+                    document.getElementById('mod-dni').innerText = datos.dni;
+                    document.getElementById('mod-correo').innerText = datos.correo;
+                    document.getElementById('mod-telefono').innerText = datos.celular;
+                })
+                .catch(error => console.error("Hubo un error pidiendo los datos:", error));
+        }
 
-            button type=submit class=w-full bg-red-600 hoverbg-red-700 text-white font-bold py-3 px-4 rounded-lg transition duration-200 mt-4
-                Subir Archivo al Sistema
-            button
-        form
-    div
+        // 2. LÓGICA DE LA PAGINACIÓN PARA EVITAR SCROLL
+        const filasPorPagina = 10; 
+        let paginaActual = 1;
+        let todasLasFilas = [];
 
-body
-html
+        document.addEventListener("DOMContentLoaded", () => {
+            // Buscamos todas las filas generadas por Jinja
+            todasLasFilas = document.querySelectorAll('.fila-alumno');
+            if (todasLasFilas.length > 0) {
+                mostrarPagina(1);
+            }
+        });
+
+        function mostrarPagina(numero) {
+            paginaActual = numero;
+            let inicio = (numero - 1) * filasPorPagina;
+            let fin = inicio + filasPorPagina;
+
+            todasLasFilas.forEach((fila, index) => {
+                if (index >= inicio && index < fin) {
+                    fila.style.display = ''; 
+                } else {
+                    fila.style.display = 'none'; 
+                }
+            });
+            renderizarBotones();
+        }
+
+        function renderizarBotones() {
+            const totalPaginas = Math.ceil(todasLasFilas.length / filasPorPagina);
+            const contenedor = document.getElementById('controles-paginacion');
+            contenedor.innerHTML = ''; 
+
+            for (let i = 1; i <= totalPaginas; i++) {
+                let btn = document.createElement('button');
+                btn.innerText = i;
+                if (i === paginaActual) {
+                    btn.className = "bg-blue-600 text-white font-bold py-1 px-3 rounded";
+                } else {
+                    btn.className = "bg-gray-700 text-gray-300 hover:bg-gray-600 py-1 px-3 rounded";
+                }
+                btn.onclick = () => mostrarPagina(i);
+                contenedor.appendChild(btn);
+            }
+        }
+    </script>
+</body>
+</html>
